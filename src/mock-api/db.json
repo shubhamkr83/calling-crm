@@ -1,0 +1,10 @@
+{
+  "users": [
+    { "id": 1, "name": "John Doe", "email": "john@example.com" },
+    { "id": 2, "name": "Jane Smith", "email": "jane@example.com" }
+  ],
+  "posts": [
+    { "id": 1, "title": "Next.js is awesome", "author": 1 },
+    { "id": 2, "title": "Mock APIs made easy", "author": 2 }
+  ]
+}

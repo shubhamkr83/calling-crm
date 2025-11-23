@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+    stages {
+        stage('GIT PULL Buyer CRM') {
+            steps {
+                script {
+                    sshagent(credentials: ['jenkins-key']) {
+                        sh '''
+                        ssh -T ubuntu@10.160.0.16 << 'END_GIT_PULL'
+                        cd /home/ubuntu/projects/bizup-bp
+                        # Resolve any existing conflicts first
+                        git checkout -- .gitignore
+                        git pull origin main
+                        END_GIT_PULL
+                        '''
+                    }
+                }
+            }
+        }
+        stage('Update Dependencies') {
+            steps {
+                script {
+                    sshagent(credentials: ['jenkins-key']) {
+                        sh '''
+                        ssh -T ubuntu@10.160.0.16 << 'END_DEPLOY'
+                        cd /home/ubuntu/projects/bizup-bp
+                        
+                        # Install dependencies
+                        npm i
+                        
+                        # Specify the schema path explicitly
+                        npx -y prisma db pull --schema=./prisma/schema.prisma
+                        npx -y prisma generate --schema=./prisma/schema.prisma
+                        
+                        END_DEPLOY
+                        '''
+                    }
+                }
+            }
+        }
+        stage('Build and Deploy Buyer CRM') {
+            steps {
+                script {
+                    sshagent(credentials: ['jenkins-key']) {
+                        sh '''
+                        ssh -T ubuntu@10.160.0.16 << 'END_DEPLOY'
+                        cd /home/ubuntu/projects/bizup-bp
+                        
+                        npm run build
+                        pm2 restart buyer-crm
+                        
+                        END_DEPLOY
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

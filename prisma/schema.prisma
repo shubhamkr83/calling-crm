@@ -1,0 +1,1615 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["metrics"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model activity {
+  id        String?   @db.VarChar
+  contact   String?   @db.VarChar
+  shop_name String?   @db.VarChar
+  type      String?   @db.VarChar
+  date_time DateTime? @db.Timestamptz(6)
+  author    String?   @db.VarChar
+  temp      BigInt?
+
+  @@ignore
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model address {
+  id           Int       @id @default(autoincrement())
+  user_phone   String?   @db.VarChar(15)
+  address_line String?
+  pincode      String?   @db.VarChar(20)
+  city         String?   @db.VarChar(100)
+  state        String?   @db.VarChar(100)
+  country      String?   @db.VarChar(100)
+  created_at   DateTime? @default(now()) @db.Timestamp(6)
+  updated_at   DateTime? @default(now()) @db.Timestamp(6)
+}
+
+model boxes {
+  id                          String    @id(map: "boxes_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  shipment_id                 String?   @db.VarChar
+  length                      Float?    @db.Real
+  breadth                     Float?    @db.Real
+  height                      Float?    @db.Real
+  dead_weight                 Float?    @db.Real
+  box_or_not                  Boolean?
+  box_isdeleted               Boolean?
+  box_created_by              String?   @db.VarChar
+  box_created_on              DateTime? @db.Timestamptz(6)
+  box_total_value_estimate    BigInt?
+  box_partner_tracking_status String?   @db.VarChar
+}
+
+model buyer {
+  id                         String    @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  user_id                    String?   @db.VarChar
+  phone                      String    @id(map: "buyer_pk") @db.VarChar
+  name                       String?   @db.VarChar
+  whatsapp_number            String?   @db.VarChar
+  type_of_retailer           String?   @db.VarChar
+  location                   String?   @db.VarChar
+  deals_in_category          String?   @db.VarChar
+  preferred_wholesale_market String?   @db.VarChar
+  have_ordered_online_before String?   @db.VarChar
+  activation_screenshot      String?   @db.VarChar
+  buying_frequency           String?   @db.VarChar
+  notes                      String?
+  created_by                 String?   @db.VarChar
+  created_at                 DateTime? @db.Timestamptz(6)
+  updated_at                 DateTime? @db.Timestamptz(6)
+  updated_by                 String?   @db.VarChar
+  activated_on               DateTime? @db.Timestamptz(6)
+  seller_team_confirmation   String?   @db.VarChar
+  key_account_manager        String?   @db.VarChar
+  old_kam                    String?   @db.VarChar
+  preferred_seller           String?   @db.VarChar
+  preferred_product          String?   @db.VarChar
+  preferred_category         String?   @db.VarChar
+  preferred_market           String?   @db.VarChar
+  address                    String?
+  buyer_pincode              Int?
+  wa_group_link              String?   @db.VarChar
+  onboarded_date             DateTime? @db.Timestamp(6)
+  source                     String?   @db.VarChar
+  p_id                       String    @default(dbgenerated("uuid_generate_v4()")) @db.VarChar(50)
+  kam_fixed                  Boolean?
+  temp_kam                   String?   @default("") @db.VarChar(100)
+  last_connected_on          DateTime? @db.Timestamptz(6)
+  total_connected_calls      Int?      @db.SmallInt
+  age                        Int?      @db.SmallInt
+  market                     String?   @db.VarChar
+  age_of_shop                Int?      @db.SmallInt
+  monthly_sales              Int?
+  relationship_manager       String?   @db.VarChar
+  deals_in_product           String?   @db.VarChar
+  source_of_product          String?   @db.VarChar
+  monthly_purchases          Int?      @db.SmallInt
+  digital_order              Boolean?
+  istransactingbuyer         Boolean?  @default(false)
+  last_transaction_date      DateTime? @db.Timestamptz(6)
+  buyer_gst_or_aadhar        String?   @db.VarChar
+  kam_fixed_till             DateTime? @db.Timestamptz(6)
+  zone                       String?   @db.VarChar
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model buyer_backup {
+  id                         String?   @db.VarChar
+  user_id                    String?   @db.VarChar
+  phone                      String?   @db.VarChar
+  name                       String?   @db.VarChar
+  whatsapp_number            String?   @db.VarChar
+  type_of_retailer           String?   @db.VarChar
+  location                   String?   @db.VarChar
+  deals_in_category          String?   @db.VarChar
+  preferred_wholesale_market String?   @db.VarChar
+  have_ordered_online_before String?   @db.VarChar
+  activation_screenshot      String?   @db.VarChar
+  buying_frequency           String?   @db.VarChar
+  notes                      String?
+  created_by                 String?   @db.VarChar
+  created_at                 DateTime? @db.Timestamptz(6)
+  updated_at                 DateTime? @db.Timestamptz(6)
+  updated_by                 String?   @db.VarChar
+  activated_on               DateTime? @db.Timestamptz(6)
+  seller_team_confirmation   String?   @db.VarChar
+  key_account_manager        String?   @db.VarChar
+  old_kam                    String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model buyer_duplicates_to_be_deleted {
+  id                         String?   @db.VarChar
+  user_id                    String?   @db.VarChar
+  phone                      String?   @db.VarChar
+  name                       String?   @db.VarChar
+  whatsapp_number            String?   @db.VarChar
+  type_of_retailer           String?   @db.VarChar
+  location                   String?   @db.VarChar
+  deals_in_category          String?   @db.VarChar
+  preferred_wholesale_market String?   @db.VarChar
+  have_ordered_online_before String?   @db.VarChar
+  activation_screenshot      String?   @db.VarChar
+  buying_frequency           String?   @db.VarChar
+  notes                      String?
+  created_by                 String?   @db.VarChar
+  created_at                 DateTime? @db.Timestamptz(6)
+  updated_at                 DateTime? @db.Timestamptz(6)
+  updated_by                 String?   @db.VarChar
+  activated_on               DateTime? @db.Timestamptz(6)
+  seller_team_confirmation   String?   @db.VarChar
+  key_account_manager        String?   @db.VarChar
+  old_kam                    String?   @db.VarChar
+  preferred_seller           String?   @db.VarChar
+  preferred_product          String?   @db.VarChar
+  preferred_category         String?   @db.VarChar
+  preferred_market           String?   @db.VarChar
+  address                    String?
+  buyer_pincode              Int?
+  wa_group_link              String?   @db.VarChar
+  onboarded_date             DateTime? @db.Timestamp(6)
+  source                     String?   @db.VarChar
+  p_id                       String?   @db.VarChar(50)
+  kam_fixed                  Boolean?
+
+  @@ignore
+}
+
+model buyer_opp_backup {
+  id                      String?   @db.VarChar
+  buyer                   String?   @db.VarChar
+  status                  String?   @db.VarChar
+  task                    String?   @db.VarChar
+  requirement             String?   @db.VarChar
+  urgency_to_buy          String?   @db.VarChar
+  next_visit_to_market    String?   @db.VarChar
+  notes                   String?
+  created_by              String?   @db.VarChar
+  updated_by              String?   @db.VarChar
+  assigned_to             String?   @db.VarChar
+  priority                String?   @db.VarChar
+  created_at              DateTime? @db.Timestamptz(6)
+  updated_at              DateTime? @db.Timestamptz(6)
+  phone                   String?   @db.VarChar
+  user_id                 String?   @db.VarChar
+  name                    String?   @db.VarChar
+  location                String?   @db.VarChar
+  youtube_seller          String?   @db.VarChar
+  source                  String?   @db.VarChar
+  context_transfer_link   String?   @db.VarChar
+  reason_for_lead_dropped String?   @db.VarChar
+  other_reason            String?   @db.VarChar
+  c_id                    Int       @id @default(autoincrement())
+}
+
+model buyer_opportunity {
+  id                      String    @id(map: "buyer_opportunity_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  buyer                   String?   @db.VarChar
+  status                  String?   @db.VarChar
+  task                    String?   @db.VarChar
+  requirement             String?   @db.VarChar
+  urgency_to_buy          String?   @db.VarChar
+  next_visit_to_market    String?   @db.VarChar
+  notes                   String?
+  created_by              String?   @db.VarChar
+  updated_by              String?   @db.VarChar
+  assigned_to             String?   @db.VarChar
+  priority                String?   @db.VarChar
+  created_at              DateTime? @db.Timestamptz(6)
+  updated_at              DateTime? @db.Timestamptz(6)
+  phone                   String?   @db.VarChar
+  user_id                 String?   @db.VarChar
+  name                    String?   @db.VarChar
+  location                String?   @db.VarChar
+  youtube_seller          String?   @db.VarChar
+  source                  String?   @db.VarChar
+  context_transfer_link   String?   @db.VarChar
+  reason_for_lead_dropped String?   @db.VarChar
+  other_reason            String?   @db.VarChar
+  p_id                    String    @default(dbgenerated("uuid_generate_v4()")) @db.VarChar(50)
+  video_viewed            Int?
+  enquiry_count           Int?
+  order_in_chat           Boolean?
+  wa_launched             Boolean?
+  stage_in_chat           Int?
+  chat_enabled            Boolean?
+  score                   Float?
+  type_of_retailer        String?   @db.VarChar
+  last_action_done        String?   @db.VarChar
+  opportunity_touched     String?   @default(dbgenerated("false")) @db.VarChar
+  next_followup           DateTime? @db.Timestamptz(6)
+  isreassigned            Boolean?
+}
+
+model buyer_opportunity_test {
+  id                      String?   @db.VarChar
+  buyer                   String?   @db.VarChar
+  status                  String?   @db.VarChar
+  task                    String?   @db.VarChar
+  requirement             String?   @db.VarChar
+  urgency_to_buy          String?   @db.VarChar
+  next_visit_to_market    String?   @db.VarChar
+  notes                   String?
+  created_by              String?   @db.VarChar
+  updated_by              String?   @db.VarChar
+  assigned_to             String?   @db.VarChar
+  priority                String?   @db.VarChar
+  created_at              DateTime? @db.Timestamptz(6)
+  updated_at              DateTime? @db.Timestamptz(6)
+  phone                   String?   @db.VarChar
+  user_id                 String?   @db.VarChar
+  name                    String?   @db.VarChar
+  location                String?   @db.VarChar
+  youtube_seller          String?   @db.VarChar
+  source                  String?   @db.VarChar
+  context_transfer_link   String?   @db.VarChar
+  reason_for_lead_dropped String?   @db.VarChar
+  other_reason            String?   @db.VarChar
+  video_viewed            Int?
+  enquiry_count           Int?
+  order_in_chat           Boolean?
+  wa_launched             Boolean?
+  stage_in_chat           Int?
+  chat_enabled            Boolean?
+  kaccha_bill_click       Boolean?
+  score                   Float?
+  p_id                    String    @id @default(dbgenerated("uuid_generate_v4()")) @db.VarChar(50)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model buyer_payment_ledger {
+  id String? @db.VarChar
+
+  @@ignore
+}
+
+model buyer_team_activity {
+  id          String    @id(map: "buyer_team_activity_pk") @db.VarChar
+  opportunity String?   @db.VarChar
+  activity_on String?   @db.VarChar
+  type        String?   @db.VarChar
+  date_time   DateTime? @db.Timestamptz(6)
+  author      String?   @db.VarChar
+  note        String?   @db.VarChar
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model buyer_test {
+  id                         String?   @db.VarChar
+  user_id                    String?   @db.VarChar
+  phone                      String?   @db.VarChar
+  name                       String?   @db.VarChar
+  whatsapp_number            String?   @db.VarChar
+  type_of_retailer           String?   @db.VarChar
+  location                   String?   @db.VarChar
+  deals_in_category          String?   @db.VarChar
+  preferred_wholesale_market String?   @db.VarChar
+  have_ordered_online_before String?   @db.VarChar
+  activation_screenshot      String?   @db.VarChar
+  buying_frequency           String?   @db.VarChar
+  notes                      String?
+  created_by                 String?   @db.VarChar
+  created_at                 DateTime? @db.Timestamptz(6)
+  updated_at                 DateTime? @db.Timestamptz(6)
+  updated_by                 String?   @db.VarChar
+  activated_on               DateTime? @db.Timestamptz(6)
+  seller_team_confirmation   String?   @db.VarChar
+  key_account_manager        String?   @db.VarChar
+  old_kam                    String?   @db.VarChar
+  preferred_seller           String?   @db.VarChar
+  preferred_product          String?   @db.VarChar
+  preferred_category         String?   @db.VarChar
+  preferred_market           String?   @db.VarChar
+  address                    String?
+  buyer_pincode              Int?
+  wa_group_link              String?   @db.VarChar
+  onboarded_date             DateTime? @db.Timestamp(6)
+  source                     String?   @db.VarChar
+  p_id                       Int?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model contact {
+  name    String? @db.VarChar
+  phone   BigInt?
+  title   String? @db.VarChar
+  shop_id String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model escalation {
+  id         String?   @db.VarChar
+  notes      String?   @db.VarChar
+  image      String?   @db.VarChar
+  status     String?   @db.VarChar
+  created_by String?   @db.VarChar
+  created_at DateTime? @db.Timestamptz(6)
+  updated_by String?   @db.VarChar
+  updated_at DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+model example_table {
+  name            String? @db.VarChar(100)
+  new_uuid_column String  @id(map: "example_table_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar(50)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model filter {
+  id         String?   @db.VarChar
+  start_date DateTime? @db.Timestamptz(6)
+  end_date   DateTime? @db.Timestamptz(6)
+  user       String?   @db.VarChar
+  status     String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model google_meet_links {
+  id                     String?   @db.VarChar
+  google_meet_link       String?   @db.VarChar
+  link_status            Boolean?  @default(false)
+  last_status_changed_on DateTime? @db.Timestamptz(6)
+  link_order_ref         String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model invoice {
+  billed_to                String?   @db.VarChar
+  month                    String?   @db.VarChar
+  date                     DateTime? @db.Timestamptz(6)
+  legal_name               String?   @db.VarChar
+  product                  String?   @db.VarChar
+  description              String?   @db.VarChar
+  fee                      Float?    @db.Real
+  gst_on_fee               Float?    @db.Real
+  gross_amount             Float?    @db.Real
+  contact_number           String?   @db.VarChar
+  email                    String?   @db.VarChar
+  gstin                    String?   @db.VarChar
+  address                  String?   @db.VarChar
+  invoice_link             String?   @db.VarChar
+  invoice_number           String?   @db.VarChar
+  amount_in_words          String?   @db.VarChar
+  state                    String?   @db.VarChar
+  sgst_on_fee              Float?    @db.Real
+  cgst_on_fee              Float?    @db.Real
+  serial_number            Int?
+  invoice_status           Boolean?
+  unique_invoice_table_id  String?   @db.VarChar
+  bizup_order_id           String?   @db.VarChar
+  goods_description_1      String?   @db.VarChar
+  goods_value              Float?    @db.Real
+  sgst_on_goods_value      Float?    @db.Real
+  cgst_on_goods_value      Float?    @db.Real
+  igst_on_goods_value      Float?    @db.Real
+  goods_value_without_gst  Float?    @db.Real
+  number_of_items_in_goods Int?
+
+  @@ignore
+}
+
+model invoice_processing_list {
+  order_id     String    @id @db.VarChar(100)
+  is_processed Boolean?
+  created_at   DateTime? @default(now()) @db.Timestamp(6)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model logs {
+  id         String?   @db.VarChar
+  main_id    String?   @db.VarChar
+  title      String?   @db.VarChar
+  date       DateTime? @db.Timestamptz(6)
+  type       String?   @db.VarChar
+  updated_by String?   @db.VarChar
+  updated_at String?   @db.VarChar
+  summary    String?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model markets {
+  market_name      String?   @db.VarChar
+  id               String?   @unique(map: "unique_constraint_id") @db.VarChar
+  city             String?   @db.VarChar
+  state            String?   @db.VarChar
+  country          String?   @db.VarChar
+  market_number    String?   @db.VarChar
+  is_deleted       String?   @db.VarChar
+  created_at       DateTime? @db.Timestamptz(6)
+  updated_at       DateTime? @db.Timestamptz(6)
+  market_with_city String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model menu {
+  id    String? @db.VarChar
+  name  String? @db.VarChar
+  image String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model notes {
+  id                   String?   @db.VarChar
+  order_id             String?   @db.VarChar
+  current_order_status String?   @db.VarChar
+  note                 String?
+  image                String?   @db.VarChar
+  created_on           DateTime? @db.Timestamptz(6)
+  updated_on           DateTime? @db.Timestamptz(6)
+  created_by           String?   @db.VarChar
+  updated_by           String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model opportunities {
+  stage            String?   @db.VarChar
+  shop             String?   @db.VarChar
+  assigned_to      String?   @db.VarChar
+  description      String?   @db.VarChar
+  created_by       String?   @db.VarChar
+  updated_on       DateTime? @db.Timestamptz(6)
+  notes            String?
+  created_on       DateTime? @db.Timestamptz(6)
+  id               String?   @db.VarChar
+  qc               Boolean?
+  has_visited      Boolean?
+  current_location String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model order {
+  id                String?   @db.VarChar
+  order_value       BigInt?
+  package_dimension String?   @db.VarChar
+  weight            String?   @db.VarChar
+  payment_mode      String?   @db.VarChar
+  invoice           String?   @db.VarChar
+  buyer             String?   @db.VarChar
+  seller            String?   @db.VarChar
+  opportunity       String?   @db.VarChar
+  created_at        DateTime? @db.Timestamptz(6)
+  created_by        String?   @db.VarChar
+  lead              String?   @db.VarChar
+  updated_by        String?   @db.VarChar
+  updated_at        DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+model order_feedback {
+  id                   Int       @id(map: "order_feedback_pk") @default(autoincrement())
+  order_id             String    @db.VarChar
+  order_number         String    @db.VarChar
+  product_feedback     String?
+  service_feedback     String?
+  reorder_probability  Int?      @db.SmallInt
+  product_sold         Int?      @db.SmallInt
+  created_at           DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime? @default(now()) @db.Timestamptz(6)
+  created_by           String    @db.VarChar
+  updated_by           String?   @db.VarChar
+  feedback_type        String?   @db.VarChar
+  score                Int?      @db.SmallInt
+  refund_awareness     Boolean?
+  open_issue           String?   @db.VarChar
+  reorder_when         String?   @db.VarChar
+  comment              String?   @db.VarChar
+  percentage_sold      Int?
+  qualitative_feedback String?   @db.VarChar
+  current_requirement  String?   @db.VarChar
+
+  @@unique([order_id, feedback_type], map: "order_feedback_unique")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model order_image {
+  id                   String?   @db.VarChar
+  image                String?   @db.VarChar
+  number_of_pieces     BigInt?
+  special_instructions String?
+  created_by           String?   @db.VarChar
+  created_at           DateTime? @db.Timestamptz(6)
+  updated_by           String?   @db.VarChar
+  updated_at           DateTime? @db.Timestamptz(6)
+  order_id             String?   @db.VarChar
+  file                 String?   @db.VarChar
+  product_name         String?   @db.VarChar
+  price_per_set        BigInt?
+  set_size             BigInt?
+  sizes_in_order       String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model order_payment_ledger {
+  id String? @db.VarChar
+
+  @@ignore
+}
+
+model order_product_feedback {
+  id                Int       @id(map: "order_product_feedback_pk") @default(autoincrement())
+  order_id          String    @db.VarChar
+  order_feedback_id String    @db.VarChar
+  order_images_id   String?   @db.VarChar
+  product           String?   @db.VarChar
+  feedback          String?
+  created_at        DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime? @default(now()) @db.Timestamptz(6)
+  created_by        String    @db.VarChar
+  rating            Int?
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model order_product_info {
+  order_id                      String?   @db.VarChar(100)
+  product_name                  String?   @db.VarChar(255)
+  quantity                      String?   @db.VarChar(100)
+  price_of_single_product       String?   @db.VarChar(100)
+  total_amount_for_each_product String?   @db.VarChar(100)
+  estimated_weight              Float?
+  created_at                    DateTime? @default(now()) @db.Timestamp(6)
+  product_id                    String?   @db.VarChar
+
+  @@ignore
+}
+
+model order_shipment_mapping {
+  id                String    @id(map: "order_shipment_mapping_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  shipment_link     String?   @db.VarChar
+  order_link        String?   @db.VarChar
+  created_on        DateTime? @db.Timestamptz(6)
+  created_by        String?   @db.VarChar
+  shop_id           String?   @db.VarChar
+  temp_removal_flag Boolean?
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model orders {
+  id                                                       String?   @db.VarChar
+  order_number                                             String?   @db.VarChar
+  order_status                                             String?   @db.VarChar
+  created_on                                               DateTime? @db.Timestamptz(6)
+  created_by                                               String?   @db.VarChar
+  seller_name                                              String?   @db.VarChar
+  seller_phone_number                                      String?   @db.VarChar
+  seller                                                   String?   @db.VarChar
+  seller_address                                           String?   @db.VarChar
+  buyer_name                                               String?   @db.VarChar
+  buyer_phone_number                                       String?   @db.VarChar
+  buyer_delivery_address                                   String?   @db.VarChar
+  buyer                                                    String?   @db.VarChar
+  goods_value                                              BigInt?
+  gstin                                                    String?   @db.VarChar
+  kachha_bill                                              String?   @db.VarChar
+  product_details                                          String?   @db.VarChar
+  payment_moe                                              String?   @db.VarChar
+  Delivery_partner                                         String?   @map("Delivery partner") @db.VarChar
+  cod_advance_amount                                       BigInt?
+  cod_advance_payment_confirmation                         String?   @db.VarChar
+  buyer_instruction                                        String?   @db.VarChar
+  buyer_instructions_image_                                String?   @map("buyer_instructions(image)") @db.VarChar
+  advance_payment_confirmation                             Boolean?  @default(false)
+  verification_agent_name                                  String?   @db.VarChar
+  verification_video                                       String?   @db.VarChar
+  buyer_confirmation_on_video                              String?   @db.VarChar
+  parcel_dimention_L_                                      Float?    @default(1) @map("parcel_dimention(L)") @db.Real
+  parcel_dimention_W_                                      Float?    @default(1) @map("parcel_dimention(W)") @db.Real
+  parcel_dimention_H_                                      Float?    @default(1) @map("parcel_dimention(H)") @db.Real
+  dead_weight_of_parcel                                    Float?    @db.Real
+  awb_tracking_number                                      String?   @db.VarChar
+  delivery_charge                                          BigInt?
+  seller_tax_invoice                                       String?   @db.VarChar
+  pickup_status                                            Boolean?  @default(false)
+  seller_advance_payment_amount                            BigInt?
+  pickup_confirmation_done_to_buyer                        Boolean?  @default(false)
+  delivery_status                                          Boolean?  @default(false)
+  buyer_feedback                                           String?   @db.VarChar
+  bizup_invoice_to_buyer                                   String?   @db.VarChar
+  bizup_invoice_shared_to_buyer                            Boolean?
+  seller_remaining_payment_amount                          BigInt?
+  seller_remaining_payment_status                          Boolean?
+  seller_remaining_payment_done_proof                      String?   @db.VarChar
+  buyer_amount_recieved_from_courier                       BigInt?
+  buyer_amount_recieved_from_courier_status                Boolean?
+  assigned_to                                              String?   @db.VarChar
+  assigned_on                                              DateTime? @db.Timestamptz(6)
+  seller_pincode                                           Int?
+  buyer_pincode                                            Int?
+  order_seller_commission_value                            BigInt?   @default(0)
+  order_seller_commission                                  String?   @db.VarChar
+  status_order_created                                     Boolean?  @default(false)
+  status_order_created_done_by                             String?   @db.VarChar
+  status_order_created_done_on                             DateTime? @db.Timestamptz(6)
+  status_advance_payment_done                              Boolean?  @default(false)
+  status_advance_payment_done_done_by                      String?   @db.VarChar
+  status_advance_payment_done_done_on                      DateTime? @db.Timestamptz(6)
+  status_order_confirmed                                   Boolean?  @default(false)
+  status_order_confirmed_done_by                           String?   @db.VarChar
+  status_order_confirmed_done_on                           DateTime? @db.Timestamptz(6)
+  status_verification_agent_assigned                       Boolean?  @default(false)
+  status_verification_agent_assigned_done_by               String?   @db.VarChar
+  status_verification_agent_assigned_done_on               DateTime? @db.Timestamptz(6)
+  status_verification_ok_invoice_upload                    Boolean?  @default(false)
+  status_verification_ok_invoice_upload_done_by            String?   @db.VarChar
+  status_verification_ok_invoice_upload_done_on            DateTime? @db.Timestamptz(6)
+  cod_advance_bizup_amount                                 BigInt?
+  cod_advance_bizup_amount_confirmation                    String?   @db.VarChar
+  status_pickup_scheduled                                  Boolean?  @default(false)
+  status_pickup_scheduled_done_by                          String?   @db.VarChar
+  status_pickup_scheduled_done_on                          DateTime? @db.Timestamptz(6)
+  status_pickup_complete                                   Boolean?  @default(false)
+  status_pickup_complete_done_by                           String?   @db.VarChar
+  status_pickup_complete_done_on                           DateTime? @db.Timestamptz(6)
+  status_seller_payment_complete                           Boolean?  @default(false)
+  status_seller_payment_complete_done_by                   String?   @db.VarChar
+  status_seller_payment_complete_done_on                   DateTime? @db.Timestamptz(6)
+  status_order_intransit                                   Boolean?  @default(false)
+  status_order_intransit_done_by                           String?   @db.VarChar
+  status_order_intransit_done_on                           DateTime? @db.Timestamptz(6)
+  status_order_delivered                                   Boolean?  @default(false)
+  status_order_delivered_done_by                           String?   @db.VarChar
+  status_order_delivered_done_on                           DateTime? @db.Timestamptz(6)
+  status_order_delivered_sellerpaid                        Boolean?  @default(false)
+  status_order_delivered_sellerpaid_done_by                String?   @db.VarChar
+  status_order_delivered_sellerpaid_done_on                DateTime? @db.Timestamptz(6)
+  status_order_closed                                      Boolean?  @default(false)
+  status_order_closed_done_by                              String?   @db.VarChar
+  status_order_closed_done_on                              DateTime? @db.Timestamptz(6)
+  status_order_escalated                                   Boolean?  @default(false)
+  status_order_escalated_done_by                           String?   @db.VarChar
+  status_order_escalated_done_on                           DateTime? @db.Timestamptz(6)
+  status_order_cancelled                                   Boolean?  @default(false)
+  status_order_cancelled_done_by                           String?   @db.VarChar
+  status_order_cancelled_done_on                           DateTime? @db.Timestamptz(6)
+  DateTime_of_Order_verification                           DateTime? @map("DateTime of Order verification") @db.Timestamptz(6)
+  cod_cash_collection_input                                BigInt?
+  delivery_cost_chargeable_to_buyer                        BigInt?
+  chargeable_weight                                        Float?    @db.Real
+  order_nps                                                Int?
+  escalation_change_status_name                            String?   @db.VarChar
+  order_cancellation_reason                                String?   @db.VarChar
+  escalation_reason                                        String?   @db.VarChar
+  escalation_last_status                                   String?   @db.VarChar
+  escalation_last_assigned_to                              String?   @db.VarChar
+  escalation_change_assignedto                             String?   @db.VarChar
+  seller_credit_exposure                                   BigInt?   @default(0)
+  buyer_refund_amount                                      BigInt?
+  status_order_rto                                         Boolean?  @default(false)
+  status_order_rto_done_by                                 String?   @db.VarChar
+  status_order_rto_done_on                                 DateTime? @db.Timestamptz(6)
+  buyer_refund_amount_confirmation                         String?   @db.VarChar
+  status_order_rto_reason                                  String?   @db.VarChar
+  courier_rto_charges                                      BigInt?
+  buyer_state                                              String?   @db.VarChar
+  courier_waybill                                          String?   @db.VarChar
+  courier_label                                            String?   @db.VarChar
+  seller_invoice_total_value                               BigInt?
+  is_deleted                                               Boolean?  @default(false)
+  deleted_by                                               String?   @db.VarChar
+  deleted_on                                               DateTime? @db.Timestamptz(6)
+  buyer_district_from_pincode                              String?   @db.VarChar
+  buyer_state_from_pincode                                 String?   @db.VarChar
+  order_initiated_by                                       String?   @db.VarChar
+  delivery_paymentmode                                     String?   @db.VarChar
+  goods_paymentmode                                        String?   @db.VarChar
+  delivery_paymentby                                       String?   @db.VarChar
+  delivery_cost_chargeable_to_buyer_recommeded             BigInt?
+  box_packaging                                            Boolean?
+  video_verification_need_seller_input                     Boolean?  @default(true)
+  status_proposal_created                                  Boolean?  @default(true)
+  status_proposal_created_done_by                          String?   @db.VarChar
+  status_proposal_created_done_on                          DateTime? @db.Timestamptz(6)
+  status_proposal_seller_pending                           Boolean?  @default(false)
+  status_proposal_seller_pending_done_by                   String?   @db.VarChar
+  status_proposal_seller_pending_done_on                   DateTime? @db.Timestamptz(6)
+  status_proposal_buyer_pending                            Boolean?  @default(false)
+  status_proposal_buyer_pending_done_by                    String?   @db.VarChar
+  status_proposal_buyer_pending_done_on                    DateTime? @db.Timestamptz(6)
+  buyer_pincode_id                                         Int?
+  seller_commission_agreed                                 Float?    @db.Real
+  seller_commission_agreed_confirmation                    String?   @db.VarChar
+  seller_advance_payment_percentage                        Float?    @db.Real
+  delivery_charge_discount_confirmation                    String?   @db.VarChar
+  goods_payment_through_bizup                              Boolean?  @default(true)
+  proposal_seller_decline_reason                           String?   @db.VarChar
+  proposal_seller_decline_options                          String?   @db.VarChar
+  status_order_rto_seller_delivered                        Boolean?  @default(false)
+  status_order_rto_seller_delivered_done_by                String?   @db.VarChar
+  status_order_rto_seller_delivered_done_on                DateTime? @db.Timestamptz(6)
+  buyer_refund_adjust_nextorder                            Boolean?
+  delivery_actualdate                                      DateTime? @db.Timestamptz(6)
+  buyer_convinced_on_bizup                                 Boolean?  @default(false)
+  rto_seller_delivered_markedbycourier                     Boolean?
+  rto_seller_delivered_markedbycourier_done_on             DateTime? @db.Timestamptz(6)
+  buyer_kam                                                String?   @db.VarChar
+  seller_advance_payment_done                              Boolean?  @default(false)
+  seller_advance_payment_time                              String?   @db.VarChar
+  bizup_invoice_to_seller                                  String?   @db.VarChar
+  order_through_fmc                                        Boolean?
+  is_surplus_order                                         Boolean?  @default(false)
+  is_first_mile_order                                      Boolean?  @default(false)
+  buyer_cod_charge                                         Float?    @db.Real
+  buyer_cod_charge_value                                   BigInt?
+  buyer_packaging_charge                                   BigInt?
+  buyer_base_delivery_charge                               BigInt?
+  kachha_bill_after_upselling                              String?   @db.VarChar
+  number_of_pcs_after_upselling                            BigInt?
+  is_upselling_success                                     Boolean?  @default(false)
+  video_call_live_selling_link                             String?   @db.VarChar
+  calculate_delivery_charges_flag                          Int?      @default(0)
+  discount_on_delivery_charges_to_buyer                    BigInt?   @default(0)
+  seller_payment_to_be_paid                                BigInt?
+  additional_bizup_revenue                                 BigInt?
+  send_video_call_link_flag                                Int?
+  status_verification_done_advance_payment_pending         Boolean?  @default(false)
+  status_verification_done_advance_payment_pending_doneby  String?   @db.VarChar
+  status_verification_done_advance_payment_pending_done_on DateTime? @db.Timestamptz(6)
+  buyer_wallet_balance                                     BigInt?   @default(0)
+  buyer_wallet_balance_refresh_flag                        Int?      @default(0)
+  buyer_user_id                                            String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model orders_bkp_130224 {
+  id                                            String?   @db.VarChar
+  order_number                                  String?   @db.VarChar
+  order_status                                  String?   @db.VarChar
+  created_on                                    DateTime? @db.Timestamptz(6)
+  created_by                                    String?   @db.VarChar
+  seller_name                                   String?   @db.VarChar
+  seller_phone_number                           String?   @db.VarChar
+  seller                                        String?   @db.VarChar
+  seller_address                                String?   @db.VarChar
+  buyer_name                                    String?   @db.VarChar
+  buyer_phone_number                            String?   @db.VarChar
+  buyer_delivery_address                        String?   @db.VarChar
+  buyer                                         String?   @db.VarChar
+  goods_value                                   BigInt?
+  gstin                                         String?   @db.VarChar
+  kachha_bill                                   String?   @db.VarChar
+  product_details                               String?   @db.VarChar
+  payment_moe                                   String?   @db.VarChar
+  Delivery_partner                              String?   @map("Delivery partner") @db.VarChar
+  cod_advance_amount                            BigInt?
+  cod_advance_payment_confirmation              String?   @db.VarChar
+  buyer_instruction                             String?   @db.VarChar
+  buyer_instructions_image_                     String?   @map("buyer_instructions(image)") @db.VarChar
+  advance_payment_confirmation                  Boolean?
+  verification_agent_name                       String?   @db.VarChar
+  verification_video                            String?   @db.VarChar
+  buyer_confirmation_on_video                   String?   @db.VarChar
+  parcel_dimention_L_                           Float?    @map("parcel_dimention(L)") @db.Real
+  parcel_dimention_W_                           Float?    @map("parcel_dimention(W)") @db.Real
+  parcel_dimention_H_                           Float?    @map("parcel_dimention(H)") @db.Real
+  dead_weight_of_parcel                         Float?    @db.Real
+  awb_tracking_number                           String?   @db.VarChar
+  delivery_charge                               BigInt?
+  seller_tax_invoice                            String?   @db.VarChar
+  pickup_status                                 Boolean?
+  seller_advance_payment_amount                 BigInt?
+  pickup_confirmation_done_to_buyer             Boolean?
+  delivery_status                               Boolean?
+  buyer_feedback                                String?   @db.VarChar
+  bizup_invoice_to_buyer                        String?   @db.VarChar
+  bizup_invoice_shared_to_buyer                 Boolean?
+  seller_remaining_payment_amount               BigInt?
+  seller_remaining_payment_status               Boolean?
+  seller_remaining_payment_done_proof           String?   @db.VarChar
+  buyer_amount_recieved_from_courier            BigInt?
+  buyer_amount_recieved_from_courier_status     Boolean?
+  assigned_to                                   String?   @db.VarChar
+  assigned_on                                   DateTime? @db.Timestamptz(6)
+  seller_pincode                                Int?
+  buyer_pincode                                 Int?
+  delivery_charges_sellerpaid                   BigInt?
+  delivery_charges_sellerpaid_confirmation      String?   @db.VarChar
+  status_order_created                          Boolean?
+  status_order_created_done_by                  String?   @db.VarChar
+  status_order_created_done_on                  DateTime? @db.Timestamptz(6)
+  status_advance_payment_done                   Boolean?
+  status_advance_payment_done_done_by           String?   @db.VarChar
+  status_advance_payment_done_done_on           DateTime? @db.Timestamptz(6)
+  status_order_confirmed                        Boolean?
+  status_order_confirmed_done_by                String?   @db.VarChar
+  status_order_confirmed_done_on                DateTime? @db.Timestamptz(6)
+  status_verification_agent_assigned            Boolean?
+  status_verification_agent_assigned_done_by    String?   @db.VarChar
+  status_verification_agent_assigned_done_on    DateTime? @db.Timestamptz(6)
+  status_verification_ok_invoice_upload         Boolean?
+  status_verification_ok_invoice_upload_done_by String?   @db.VarChar
+  status_verification_ok_invoice_upload_done_on DateTime? @db.Timestamptz(6)
+  cod_advance_bizup_amount                      BigInt?
+  cod_advance_bizup_amount_confirmation         String?   @db.VarChar
+  status_pickup_scheduled                       Boolean?
+  status_pickup_scheduled_done_by               String?   @db.VarChar
+  status_pickup_scheduled_done_on               DateTime? @db.Timestamptz(6)
+  status_pickup_complete                        Boolean?
+  status_pickup_complete_done_by                String?   @db.VarChar
+  status_pickup_complete_done_on                DateTime? @db.Timestamptz(6)
+  status_seller_payment_complete                Boolean?
+  status_seller_payment_complete_done_by        String?   @db.VarChar
+  status_seller_payment_complete_done_on        DateTime? @db.Timestamptz(6)
+  status_order_intransit                        Boolean?
+  status_order_intransit_done_by                String?   @db.VarChar
+  status_order_intransit_done_on                DateTime? @db.Timestamptz(6)
+  status_order_delivered                        Boolean?
+  status_order_delivered_done_by                String?   @db.VarChar
+  status_order_delivered_done_on                DateTime? @db.Timestamptz(6)
+  status_order_delivered_sellerpaid             Boolean?
+  status_order_delivered_sellerpaid_done_by     String?   @db.VarChar
+  status_order_delivered_sellerpaid_done_on     DateTime? @db.Timestamptz(6)
+  status_order_closed                           Boolean?
+  status_order_closed_done_by                   String?   @db.VarChar
+  status_order_closed_done_on                   DateTime? @db.Timestamptz(6)
+  status_order_escalated                        Boolean?
+  status_order_escalated_done_by                String?   @db.VarChar
+  status_order_escalated_done_on                DateTime? @db.Timestamptz(6)
+  status_order_cancelled                        Boolean?
+  status_order_cancelled_done_by                String?   @db.VarChar
+  status_order_cancelled_done_on                DateTime? @db.Timestamptz(6)
+  DateTime_of_Order_verification                DateTime? @map("DateTime of Order verification") @db.Timestamptz(6)
+  cod_cash_collection_input                     BigInt?
+  delivery_cost_chargeable_to_buyer             BigInt?
+  chargeable_weight                             Float?    @db.Real
+  order_nps                                     Int?
+  escalation_change_status_name                 String?   @db.VarChar
+  order_cancellation_reason                     String?   @db.VarChar
+  escalation_reason                             String?   @db.VarChar
+  escalation_last_status                        String?   @db.VarChar
+  escalation_last_assigned_to                   String?   @db.VarChar
+  escalation_change_assignedto                  String?   @db.VarChar
+  seller_credit_exposure                        BigInt?
+  buyer_refund_amount                           BigInt?
+  status_order_rto                              Boolean?
+  status_order_rto_done_by                      String?   @db.VarChar
+  status_order_rto_done_on                      DateTime? @db.Timestamptz(6)
+  buyer_refund_amount_confirmation              String?   @db.VarChar
+  status_order_rto_reason                       String?   @db.VarChar
+  courier_rto_charges                           BigInt?
+  buyer_state                                   String?   @db.VarChar
+  courier_waybill                               String?   @db.VarChar
+  courier_label                                 String?   @db.VarChar
+  seller_invoice_total_value                    BigInt?
+  is_deleted                                    Boolean?
+  deleted_by                                    String?   @db.VarChar
+  deleted_on                                    DateTime? @db.Timestamptz(6)
+  buyer_district_from_pincode                   String?   @db.VarChar
+  buyer_state_from_pincode                      String?   @db.VarChar
+  order_initiated_by                            String?   @db.VarChar
+  delivery_paymentmode                          String?   @db.VarChar
+  goods_paymentmode                             String?   @db.VarChar
+  delivery_paymentby                            String?   @db.VarChar
+  delivery_cost_chargeable_to_buyer_recommeded  BigInt?
+  box_packaging                                 Boolean?
+  video_verification_need_seller_input          Boolean?
+  status_proposal_created                       Boolean?
+  status_proposal_created_done_by               String?   @db.VarChar
+  status_proposal_created_done_on               DateTime? @db.Timestamptz(6)
+  status_proposal_seller_pending                Boolean?
+  status_proposal_seller_pending_done_by        String?   @db.VarChar
+  status_proposal_seller_pending_done_on        DateTime? @db.Timestamptz(6)
+  status_proposal_buyer_pending                 Boolean?
+  status_proposal_buyer_pending_done_by         String?   @db.VarChar
+  status_proposal_buyer_pending_done_on         DateTime? @db.Timestamptz(6)
+  buyer_pincode_id                              Int?
+  seller_commission_agreed                      Float?    @db.Real
+  seller_commission_agreed_confirmation         String?   @db.VarChar
+  seller_advance_payment_percentage             Float?    @db.Real
+  delivery_charge_discount_confirmation         String?   @db.VarChar
+  goods_payment_through_bizup                   Boolean?
+  proposal_seller_decline_reason                String?   @db.VarChar
+  proposal_seller_decline_options               String?   @db.VarChar
+  status_order_rto_seller_delivered             Boolean?
+  status_order_rto_seller_delivered_done_by     String?   @db.VarChar
+  status_order_rto_seller_delivered_done_on     DateTime? @db.Timestamptz(6)
+  buyer_refund_adjust_nextorder                 Boolean?
+  delivery_actualdate                           DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model outside_bizup_orders {
+  id                String?   @db.VarChar
+  order_value       BigInt?
+  package_dimension String?   @db.VarChar
+  weight            String?   @db.VarChar
+  payment_mode      String?   @db.VarChar
+  invoice           String?   @db.VarChar
+  buyer             String?   @db.VarChar
+  seller            String?   @db.VarChar
+  opportunity       String?   @db.VarChar
+  created_at        DateTime? @db.Timestamptz(6)
+  created_by        String?   @db.VarChar
+  lead              String?   @db.VarChar
+  updated_by        String?   @db.VarChar
+  updated_at        DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model payment_info {
+  id                                  String?   @db.VarChar
+  bizup_order_id                      String?   @db.VarChar
+  payment_reported_by                 String?   @db.VarChar
+  payment_reported_on                 DateTime? @db.Timestamptz(6)
+  order_status_when_payment_reported  String?   @db.VarChar
+  payment_amount                      BigInt?
+  payment_confirmation_image          String?   @db.VarChar
+  payment_reference_number            String?   @db.VarChar
+  payment_date                        DateTime? @db.Timestamptz(6)
+  payment_done_by                     String?   @db.VarChar
+  payment_confirmed_by                String?   @db.VarChar
+  payment_confirmed_on                DateTime? @db.Timestamptz(6)
+  order_status_when_payment_confirmed String?   @db.VarChar
+  payment_confirmation_status         Boolean?
+  isdeleted                           Boolean?
+  deleted_by                          String?   @db.VarChar
+  deleted_on                          DateTime? @db.Timestamptz(6)
+  comments                            String?   @db.VarChar
+  payment_source                      String?   @db.VarChar
+  wallet_balance_after_payment_done   BigInt?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model payment_link {
+  id                           String?   @db.VarChar
+  buyer_id                     String?   @db.VarChar
+  requested_by                 String?   @db.VarChar
+  requested_on                 DateTime? @db.Timestamptz(6)
+  total_gross_order_value      BigInt?
+  amount_already_paid_by_buyer BigInt?
+  amount_requested_to_be_paid  BigInt?
+  payment_link                 String?   @db.VarChar
+  status                       Int?      @default(0)
+  share_action_flag            Int?
+  last_shared_on               DateTime? @db.Timestamptz(6)
+  total_gross_goods_value      BigInt?
+  total_gross_gst_value        BigInt?
+  buyer_communication_text     String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model payment_link_order {
+  id                    String? @db.VarChar
+  payment_link_id       String? @db.VarChar
+  order_table_id        String? @db.VarChar
+  amount_requested      BigInt?
+  payment_info_table_id String? @db.VarChar
+
+  @@ignore
+}
+
+model pincodes {
+  id              BigInt    @id(map: "pincodes_pk") @default(autoincrement())
+  circle_name     String?   @db.VarChar
+  region_name     String?   @db.VarChar
+  division_name   String?   @db.VarChar
+  pincode         Int       @unique(map: "pincodes_unique")
+  office_type     String?   @db.VarChar
+  delivery        String?   @db.VarChar
+  district        String?   @db.VarChar
+  state           String?   @db.VarChar
+  office_name     String?   @db.VarChar
+  ecom_servicable Boolean?
+  updated_at      DateTime? @default(now()) @db.Timestamp(6)
+  pincode_char    String?   @db.VarChar
+  city            String?   @db.VarChar
+
+  @@index([delivery])
+  @@index([district])
+  @@index([pincode])
+  @@index([state])
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model product {
+  category    String? @db.VarChar
+  subcategory String? @db.VarChar
+  min_price   Int?
+  max_price   Int?
+  moq         Int?
+  mov         Int?
+  shop        String? @db.VarChar
+  id          String? @db.VarChar
+  sku_price   String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model product_category {
+  name    String? @db.VarChar
+  prod_id String? @db.VarChar
+  image   String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model requirement_search {
+  id          String?   @db.VarChar
+  max_price   Int?
+  min_price   Int?
+  market      String?   @db.VarChar
+  opportunity String?   @db.VarChar
+  seller      String?   @db.VarChar
+  created_by  String?   @db.VarChar
+  created_at  DateTime? @db.Timestamptz(6)
+  updated_by  String?   @db.VarChar
+  updated_at  DateTime? @db.Timestamptz(6)
+  product     String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model seller_lead {
+  id                String?   @db.VarChar
+  seller            String?   @db.VarChar
+  opportunity       String?   @db.VarChar
+  seller_replied    Boolean?
+  buyer_replied     Boolean?
+  group_screenshot  String?   @db.VarChar
+  created_by        String?   @db.VarChar
+  created_at        DateTime? @db.Timestamptz(6)
+  updated_by        String?   @db.VarChar
+  updated_at        DateTime? @db.Timestamptz(6)
+  buyer             String?   @db.VarChar
+  status            String?   @db.VarChar
+  raise_to_supply   Boolean?
+  raised_when       DateTime? @db.Timestamptz(6)
+  enquiry_id        String?   @db.VarChar
+  wa_group_link     String?   @db.VarChar
+  updated_by_supply DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model seller_payment_ledger {
+  id String? @db.VarChar
+
+  @@ignore
+}
+
+model shipments {
+  id                                                    String    @id(map: "shipments_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  orders_included_in_shipment                           String?   @db.VarChar
+  number_of_orders_included_in_shipment                 BigInt?
+  total_shipment_value                                  BigInt?
+  invoices_included_in_shipment                         String?   @db.VarChar
+  ewaybill_included_in_shipment                         String?   @db.VarChar
+  number_of_boxes                                       BigInt?
+  total_dead_weight_of_shipment                         Float?    @db.Real
+  pickup_return_warehouse_id                            String?   @db.VarChar
+  delivery_partner                                      String?   @db.VarChar
+  partner_tracking_id                                   String?   @db.VarChar
+  partner_tracking_link                                 String?   @db.VarChar
+  partner_tracking_status                               String?   @db.VarChar
+  partner_tracking_status_last_updated_on               DateTime? @db.Timestamptz(6)
+  partner_tracking_status_last_updated_by               String?   @db.VarChar
+  partner_tracking_history                              String?   @db.VarChar
+  shipment_isdeleted                                    Boolean?
+  shipment_value_successfully_delivered                 Float?    @db.Real
+  primary_bizup_order_id_ref                            String?   @db.VarChar
+  total_cod_amount_to_be_collected                      BigInt?
+  partner_lrnum                                         String?   @db.VarChar(10)
+  partner_shipping_label                                String?   @db.VarChar(255)
+  shipment_createdon                                    DateTime? @db.Timestamptz(6)
+  shipment_createdby                                    String?   @db.VarChar
+  buyer_invoice_number                                  String?   @db.VarChar
+  delhivery_api_shipment_creation_status                String?   @db.VarChar
+  delhivery_api_shipment_creation_status_failure_reason String?   @db.VarChar
+  shipment_total_number_of_pcs                          BigInt?
+  shipment_buyer_delivery_chargeable_to_buyer           BigInt?
+  shipment_status_for_buyer                             String?   @db.VarChar
+  assigned_to                                           String?   @db.VarChar
+  assigned_on                                           DateTime? @db.Timestamptz(6)
+  api_calling_flag                                      BigInt?
+  status_shipment_packed                                Boolean?
+  status_shipment_packed_done_by                        String?   @db.VarChar
+  status_shipment_packed_done_on                        DateTime? @db.Timestamptz(6)
+  status_shipment_courier_assigned                      Boolean?
+  status_shipment_courier_assigned_done_by              String?   @db.VarChar
+  status_shipment_courier_assigned_done_on              DateTime? @db.Timestamptz(6)
+  status_shipment_pickup_doneby_courier                 Boolean?
+  status_shipment_pickup_doneby_courier_done_by         String?   @db.VarChar
+  status_shipment_pickup_doneby_courier_done_on         DateTime? @db.Timestamptz(6)
+  status_shipment_intransit                             Boolean?
+  status_shipment_intransit_done_by                     String?   @db.VarChar
+  status_shipment_intransit_done_on                     DateTime? @db.Timestamptz(6)
+  partner_tracking_scan_remarks                         String?   @db.VarChar
+  status_shipment_delivered                             Boolean?
+  status_shipment_delivered_done_by                     String?   @db.VarChar
+  status_shipment_delivered_done_on                     DateTime? @db.Timestamptz(6)
+  order_table_status_change_flag                        BigInt?
+  status_shipment_rto_initiated                         Boolean?
+  status_shipment_rto_initiated_done_by                 String?   @db.VarChar
+  status_shipment_rto_initiated_done_on                 DateTime? @db.Timestamptz(6)
+  status_shipment_rto_delivered_to_seller               Boolean?
+  status_shipment_rto_delivered_to_seller_done_by       String?   @db.VarChar
+  status_shipment_rto_delivered_to_seller_done_on       DateTime? @db.Timestamptz(6)
+  status_shipment_delivered_buyer_feedback              Boolean?
+  status_shipment_delivered_buyer_feedback_done_by      String?   @db.VarChar
+  status_shipment_delivered_buyer_feedback_done_on      DateTime? @db.Timestamptz(6)
+  shipment_rto_done_reason                              String?   @db.VarChar
+  shipment_nps                                          Int?
+  shipment_buyer_feedback                               String?   @db.VarChar
+  ewaybill_image_included_in_shipment                   String?   @db.VarChar
+  shipment_delivery_cost_chargeable_to_buyer_recommeded BigInt?
+  shipment_discount_on_delivery_charges_to_buyer        BigInt?
+  shipment_total_goods_value_for_buyer                  BigInt?
+  shipment_base_delivery_charge_to_buyer                BigInt?
+  shipment_cod_charges_to_buyer                         BigInt?
+  shipment_packing_charge_to_buyer                      BigInt?
+  shipment_buyer_advance_at_time_of_shipment_creation   BigInt?
+  partner_manifested_date                               DateTime? @db.Timestamptz(6)
+  partner_estimated_date                                DateTime? @db.Timestamptz(6)
+  partner_promised_delivery_date                        DateTime? @db.Timestamptz(6)
+  partner_pickup_date                                   DateTime? @db.Timestamptz(6)
+  partner_delivered_date                                DateTime? @db.Timestamptz(6)
+}
+
+model shop {
+  shop_name                           String?   @db.VarChar
+  owner_name                          String?   @db.VarChar
+  phone                               String?   @db.VarChar
+  owner_phone                         BigInt?
+  market                              String?   @db.VarChar
+  city                                String?   @db.VarChar
+  category                            String?   @db.VarChar
+  subcategory                         String?   @db.VarChar
+  pricerange                          String?   @db.VarChar
+  shop_photo_front                    String?   @db.VarChar
+  shop_photo_left                     String?   @db.VarChar
+  shop_photo_right                    String?   @db.VarChar
+  shop_photo_inside                   String?   @db.VarChar
+  business_card                       String?   @db.VarChar
+  seller_interested                   Boolean?
+  not_interested_why                  String?   @db.VarChar
+  suggestion                          String?   @db.VarChar
+  onboarded_on                        DateTime? @db.Timestamptz(6)
+  onboarded_by                        String?   @db.VarChar
+  gst                                 String?   @db.VarChar
+  yt_link                             String?   @db.VarChar
+  indiamart_link                      String?   @db.VarChar
+  fb_link                             String?   @db.VarChar
+  updated_on                          DateTime? @db.Timestamptz(6)
+  updated_by                          String?   @db.VarChar
+  id                                  String    @id @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  location                            String?   @db.VarChar
+  cod                                 Boolean?
+  address                             String?
+  video                               Boolean?
+  catalog                             Boolean?
+  shop_space                          String?   @db.VarChar
+  register_group                      Boolean?
+  whatsapp_group_screenshot           String?   @db.VarChar
+  other_platform_link                 String?   @db.VarChar
+  intro_video                         String?   @db.VarChar
+  visual_verification                 DateTime? @db.Timestamptz(6)
+  enquiry_number                      BigInt?
+  brand_name                          String?   @db.VarChar
+  seller_app                          Boolean?
+  shop_logo                           String?   @db.VarChar
+  last_onground_visit                 DateTime? @db.Timestamptz(6)
+  last_onground_visitby               String?   @db.VarChar
+  user_id                             String?   @db.VarChar
+  whatsapp_group_link                 String?   @db.VarChar
+  mov                                 Int?
+  whatsapp_broadcast_link             String?
+  pin                                 Int?
+  has_joined_wa_group                 Boolean?  @default(false)
+  wa_group_id                         String?   @db.VarChar
+  status                              String?   @db.VarChar
+  last_video_upload                   DateTime? @db.Timestamptz(6)
+  last_catalog_upload                 DateTime? @db.Timestamptz(6)
+  catalog_live                        Int?
+  video_live                          Int?
+  catalog_in_pipeline                 Int?
+  video_in_pipeline                   Int?
+  shop_id                             String?   @db.VarChar
+  assigned_score                      Int?
+  deprioritisation_status             Boolean?
+  primary_user                        String?   @db.VarChar
+  is_deleted                          Boolean?
+  original_seller                     String?   @db.VarChar
+  credit_limit                        BigInt?
+  cancelled_cheque_photo              String?   @db.VarChar
+  bank_account_number                 String?   @db.VarChar
+  ifsc_code                           String?   @db.VarChar
+  bank_name                           String?   @db.VarChar
+  bank_account_name                   String?   @db.VarChar
+  qr_code                             String?   @db.VarChar
+  pan_card                            String?   @db.VarChar
+  sample_invoice                      String?   @db.VarChar
+  cod_onboarding                      String?   @db.VarChar
+  gst_certificate                     String?   @db.VarChar
+  seller_pincode                      Int?
+  order_onboarding_by                 String?   @db.VarChar
+  onboarding_requeston                DateTime? @db.Timestamptz(6)
+  order_onboarding_approved_by        String?   @db.VarChar
+  order_onboarding_approvedon         DateTime? @db.Timestamptz(6)
+  credit_limit_used                   BigInt?
+  seller_pincode_id                   Int?
+  key_account_manager                 String?   @db.VarChar
+  p_id                                String?   @default(dbgenerated("uuid_generate_v4()")) @db.VarChar(50)
+  seller_advance_payment_time         String?   @db.VarChar
+  seller_advance_payment_percentage   Float?    @db.Real
+  seller_commission_agreed            Float?    @db.Real
+  seller_commission_agreed_screenshot String?   @db.VarChar
+  seller_state_id                     String?   @db.VarChar
+  orders_enabled                      Boolean?  @default(false)
+  action_flag                         Int?
+  catalog_refresh_duration            Int?      @db.SmallInt
+  is_duplicate                        Boolean?
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model surplus_deals {
+  id                              String?   @db.VarChar
+  surplus_deal_sku_id             String?   @db.VarChar
+  surplus_deal_created_on         DateTime? @db.Timestamptz(6)
+  surplus_deal_created_by         String?   @db.VarChar
+  surplus_deal_description        String?   @db.VarChar
+  surplus_deal_video              String?   @db.VarChar
+  surplus_deal_seller             String?   @db.VarChar
+  surplus_deal_product_name       String?   @db.VarChar
+  surplus_deal_moq                Int?
+  surplus_deal_selling_price      Float?    @db.Real
+  surplus_deal_bizup_buying_price Float?    @db.Real
+  surplus_deal_is_deleted         Boolean?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model surplus_deals_images {
+  id                             String?   @db.VarChar
+  surplus_deal_image             String?   @db.VarChar
+  created_by                     String?   @db.VarChar
+  created_on                     DateTime? @db.Timestamptz(6)
+  is_deleted                     Boolean?
+  surplus_deal_image_description String?   @db.VarChar
+  surplus_deal_parent_deal_id    String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model t_history {
+  id         Int       @default(autoincrement())
+  tstamp     DateTime? @default(now()) @db.Timestamp(6)
+  schemaname String?
+  tabname    String?
+  operation  String?
+  who        String?   @default(dbgenerated("CURRENT_USER"))
+  new_val    Json?     @db.Json
+  old_val    Json?     @db.Json
+  table_id   String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model test_table {
+  id                         String?   @db.VarChar
+  user_id                    String?   @db.VarChar
+  phone                      String?   @db.VarChar
+  name                       String?   @db.VarChar
+  whatsapp_number            String?   @db.VarChar
+  type_of_retailer           String?   @db.VarChar
+  location                   String?   @db.VarChar
+  deals_in_category          String?   @db.VarChar
+  preferred_wholesale_market String?   @db.VarChar
+  have_ordered_online_before String?   @db.VarChar
+  activation_screenshot      String?   @db.VarChar
+  buying_frequency           String?   @db.VarChar
+  notes                      String?
+  created_by                 String?   @db.VarChar
+  created_at                 DateTime? @db.Timestamptz(6)
+  updated_at                 DateTime? @db.Timestamptz(6)
+  updated_by                 String?   @db.VarChar
+  activated_on               DateTime? @db.Timestamptz(6)
+  seller_team_confirmation   String?   @db.VarChar
+  key_account_manager        String?   @db.VarChar
+  old_kam                    String?   @db.VarChar
+  preferred_seller           String?   @db.VarChar
+  preferred_product          String?   @db.VarChar
+  preferred_category         String?   @db.VarChar
+  preferred_market           String?   @db.VarChar
+  address                    String?
+  buyer_pincode              Int?
+  wa_group_link              String?   @db.VarChar
+  onboarded_date             DateTime? @db.Timestamp(6)
+  source                     String?   @db.VarChar
+  p_id                       Int?
+  new_uuid_column            String?   @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model trial_period {
+  id           String?   @db.VarChar
+  shop         String?   @db.VarChar
+  created_by   String?   @db.VarChar
+  created_on   DateTime? @db.Timestamptz(6)
+  confirmation String?   @db.VarChar
+  duration     Int?
+  status       String?   @db.VarChar
+  approved_on  DateTime? @db.Timestamptz(6)
+  approved_by  String?   @db.VarChar
+  start_date   DateTime? @db.Date
+  end_date     DateTime? @db.Date
+
+  @@ignore
+}
+
+model users {
+  email          String?   @db.VarChar
+  Name           String?   @db.VarChar
+  id             String    @id(map: "users_pk") @db.VarChar
+  Role           String?   @db.VarChar
+  fte            Boolean?
+  region         String?   @db.VarChar
+  phone          BigInt?
+  city           String?   @db.VarChar
+  team           String?   @db.VarChar
+  created_by     String?   @db.VarChar
+  created_at     DateTime? @db.Timestamptz(6)
+  updated_by     String?   @db.VarChar
+  updated_at     DateTime? @db.Timestamptz(6)
+  order_role     String?   @db.VarChar
+  serial_number  Int?
+  token          String?   @db.VarChar
+  assign_leads   Boolean?  @default(true)
+  lead_type      String?   @db.VarChar
+  score_criteria Int?
+  userid         String?   @db.VarChar
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model users_bkp_11_04_24 {
+  email         String?   @db.VarChar
+  Name          String?   @db.VarChar
+  id            String?   @db.VarChar
+  Role          String?   @db.VarChar
+  fte           Boolean?
+  region        String?   @db.VarChar
+  phone         BigInt?
+  city          String?   @db.VarChar
+  team          String?   @db.VarChar
+  created_by    String?   @db.VarChar
+  created_at    DateTime? @db.Timestamptz(6)
+  updated_by    String?   @db.VarChar
+  updated_at    DateTime? @db.Timestamptz(6)
+  order_role    String?   @db.VarChar
+  serial_number Int?
+
+  @@ignore
+}
+
+model warehouse {
+  warehouse_id                    String    @id(map: "warehouse_pk") @default(dbgenerated("uuid_generate_v4()")) @db.VarChar
+  shop                            String?   @db.VarChar
+  address_line_1                  String?   @db.VarChar
+  address_line_2                  String?   @db.VarChar
+  pincode_id                      String?   @db.VarChar
+  city                            String?   @db.VarChar
+  state                           String?   @db.VarChar
+  created_by                      String?   @db.VarChar
+  created_at                      DateTime? @db.Timestamptz(6)
+  updated_by                      String?   @db.VarChar
+  updated_at                      DateTime? @db.Timestamptz(6)
+  registered_at_delhivery         DateTime? @db.Timestamptz(6)
+  location                        String?   @db.VarChar
+  country                         String?   @default("India") @db.VarChar
+  phone                           String?   @db.VarChar
+  shop_id                         String?   @db.VarChar
+  user_id                         String?   @db.VarChar
+  default_pickup_for_bizup_orders Boolean?  @default(true)
+  pincode_name                    String?   @db.VarChar
+  registered_name                 String?   @db.VarChar
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model navo_coupons {
+  id String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model navo_coupons_buyer {
+  id String? @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_catalog {
+  sku_id                String?   @db.VarChar
+  product_category_id   String?   @db.VarChar
+  seller                String?   @db.VarChar
+  onboarded_on          DateTime? @db.Timestamptz(6)
+  onboarded_by          String?   @db.VarChar
+  product_name          String?   @db.VarChar
+  product_selling_price BigInt?
+  product_cost_price    BigInt?
+  product_image         String?   @db.VarChar
+  set_size              Int?
+  sizes_in_set          String?   @db.VarChar
+  color_in_set          String?   @db.VarChar
+  brand                 String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_goods_receipt {
+  grn_id            String?   @db.VarChar
+  purchase_order_id String?   @db.VarChar
+  received_on       DateTime? @db.Timestamptz(6)
+  received_by       String?   @db.VarChar
+  grn_status        String?   @db.VarChar
+  remarks           String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_goods_receipt_items {
+  grn_item_id             String?   @db.VarChar
+  grn_id                  String?   @db.VarChar
+  purchase_order_items_id String?   @db.VarChar
+  catalog_id              String?   @db.VarChar
+  qty_ordered             Int?
+  qty_received            Int?
+  qty_damaged             Int?
+  qty_missing             Int?
+  remarks                 String?   @db.VarChar
+  qty_serialized          Int?
+  created_on              DateTime? @db.Timestamptz(6)
+  created_by              String?   @db.VarChar
+  qty_accepted            Int?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_inventory {
+  id                       String?   @db.VarChar
+  sku_id                   String?   @db.VarChar
+  warehouse_id             String?   @db.VarChar
+  total_inventory_count    Int?
+  sellable_inventory_count Int?
+  last_in_from_seller      DateTime? @db.Timestamptz(6)
+  last_in_from_buyer_rto   DateTime? @db.Timestamptz(6)
+  last_out_to_order        DateTime? @db.Timestamptz(6)
+  last_out_to_seller       DateTime? @db.Timestamptz(6)
+  last_lost_damaged        DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_inventory_serial {
+  id                  String?   @db.VarChar
+  serial_number       String?   @db.VarChar
+  sku_id_ref          String?   @db.VarChar
+  in_type             String?   @db.VarChar
+  in_by               String?   @db.VarChar
+  in_date             DateTime? @db.Timestamptz(6)
+  out_type            String?   @db.VarChar
+  out_by              String?   @db.VarChar
+  out_on              DateTime? @db.Timestamptz(6)
+  serial_status       String?   @db.VarChar
+  serial_order_ref    String?   @db.VarChar
+  remarks             String?   @db.VarChar
+  warehouse_id        String?   @db.VarChar
+  serial_history_text String?   @db.VarChar
+  serial_grn_item_ref String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_menu {
+  id               String? @db.VarChar
+  image            String? @db.VarChar
+  name             String? @db.VarChar
+  order_of_display Int?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_purchase_order_items {
+  item_id                   String?   @db.VarChar
+  purchase_order_id         String?   @db.VarChar
+  number_of_sets            Int?
+  set_size                  Int?
+  cost_price_per_item       Int?
+  gst_per_item              Int?
+  total_amount              Int?
+  sku_id                    String?   @db.VarChar
+  puchase_order_item_status String?   @db.VarChar
+  created_on                DateTime? @db.Timestamptz(6)
+  created_by                String?   @db.VarChar
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_purchase_orders {
+  id                     String?   @db.VarChar
+  purchase_order_id      String?   @db.VarChar
+  seller                 String?   @db.VarChar
+  purchase_order_value   Int?
+  purchase_order_bill    String?   @db.VarChar
+  order_created_on       DateTime? @db.Timestamptz(6)
+  order_created_by       String?   @db.VarChar
+  purchase_order_status  String?   @db.VarChar
+  assigned_to            String?   @db.VarChar
+  warehouse_id           String?   @db.VarChar
+  expected_delivery_date DateTime? @db.Timestamptz(6)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model wms_scan {
+  id                  String?   @db.VarChar
+  scan_id             String?   @db.VarChar
+  type_of_scan        Int?      @default(0)
+  buyer_navo_order_id String?   @db.VarChar
+  scan_done_by        String?   @db.VarChar
+  scan_done_on        DateTime? @db.Timestamptz(6)
+  sku_id_scan_table   String?   @db.VarChar
+  remarks_on_scan     String?   @db.VarChar
+  grn_item_id         String?   @db.VarChar
+
+  @@ignore
+}

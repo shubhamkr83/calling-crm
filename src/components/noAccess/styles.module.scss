@@ -1,0 +1,16 @@
+.no_access {
+  height: calc(100vh - 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .innerContainer {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .textInfo {
+      color: #000;
+      font-size: 29px;
+      margin-top: 20px;
+    }
+  }
+}
